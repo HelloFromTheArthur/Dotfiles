@@ -1,0 +1,15 @@
+# Font & basics (match your Kitty)
+font-family = JetBrainsMono Nerd Font
+font-size = 17.1
+font-thicken
+theme = TokyoNight Moon
+
+
+# Critical for no padding / full fill
+window-padding-x = 0
+window-padding-y = 0
+window-padding-balance = false
+confirm-close-surface = false
+
+# Make it play nice with Hyprland
+background-opacity = 0.8
