@@ -1,103 +1,126 @@
+/* @import "$HOME/.config/colors/colors.css" */
+@import "../colors/colors.css";
+
 * {
-    /* `otf-font-awesome` is required to be installed for icons */
-    font-family: 'JetBrainsMono Nerd Font Propo',sans-serif;
-    font-size: 13px;
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 13px;
+  font-weight: bold;
+  background-color: transparent;
+  border-radius: 5px;
+  min-height: 0;
 }
 
-
-window#waybar { 
-    background-color: #225877; 
-    color: #ffffff;    
+window,
+tooltip {
+  background-color: @background;
 }
 
-
-.modules-left {
-	background-color: #323232;
-	padding: 0px 0px 0px 0px;
+#waybar {
+  background: alpha(@background, 0.6);
+  border-radius: 0;
 }
-
-
-.modules-right {
-	background-color: #323232;
-	padding: 0px 5px 0px 0px;
-}
-
-
-#custom-scratch {
-	background-color: #323232;
-	color: #b8b8b8;
-	padding: 0px 9px 0px 9px;
-}
-
 
 #workspaces {
+  margin: 1px 0;
 }
-
 
 #workspaces button {
-	padding: 0px 11px 0px 11px; 
- 	min-width: 1px;
-	color: #888888;
+  color: @foreground;
+  border: none;
+  padding: 0 5px;
 }
 
-
-#workspaces button.active { 
-	padding: 0px 11px 0px 11px; 
-	background-color: #285577;
-	color: #ffffff;
+#workspaces button:hover {
+  color: @pink;
+  transition: none;
+  border-bottom: 1px solid @pink;
+  padding: 0 8px;
 }
 
-
-#mode { 
-	 background-color: #900000;
-	 color: #ffffff;
-     padding: 0px 5px 0px 5px;
-     border: 1px solid #2f343a;
+#workspaces button.active {
+  color: @pink;
+  border: 2px solid @pink;
+  padding: 0 8px;
+  margin: 0 2px;
 }
 
-
-#window {
-	 color: #ffffff;
-	 background-color: #285577;
-     padding: 0px 10px 0px 10px;
+#workspaces button.urgent {
+  background-color: @red;
+  padding: 0 8px;
 }
 
-
-window#waybar.empty #window {
-	background-color: transparent;
-	color: transparent;
+#custom-power,
+#tray,
+#bluetooth,
+#network,
+#battery,
+#pulseaudio,
+#custom-nepaliclock {
+  color: @foreground;
+  margin: 1px 0;
+  padding: 0 10px;
 }
 
-
-window#waybar.empty {
-	background-color: #323232;
+#custom-power:hover,
+#bluetooth:hover,
+#network:hover,
+#battery:hover,
+#pulseaudio:hover,
+#custom-nepaliclock:hover {
+  background-color: alpha(@select, 0.6);
 }
 
-
-#network, #temperature, #backlight, #pulseudio, #battery {
-    padding: 0px 15px 0px 15px;
-}
-    
-
-#clock {
-	margin: 0px 15px 0px 15px;
+#bluetooth {
+  color: @yellow;
 }
 
-
-#tray{
-   padding: 0px 8px 0px 5px;
-   margin: 0px 5px 0px 5px;
+#network {
+  color: @green;
 }
 
-
-#battery.critical {
-   color: #ff5555;
+#network.disconnected,
+#network.linked {
+  color: @red;
 }
 
-
-#network.disconnected {
-    color: #ff5555;
+#battery {
+  color: @purple;
 }
 
+#pulseaudio {
+  color: @orange;
+}
 
+#custom-nepaliclock {
+  margin-right: 10px;
+  color: @blue;
+}
 
+#custom-power {
+  margin-left: 10px;
+  padding: 0px 10px 0 15px;
+}
+
+#custom-timer {
+  color: @foreground;
+  margin: 1px 0;
+  padding: 0 12px;
+}
+
+#custom-timer:hover {
+  background-color: alpha(@select, 0.6);
+}
+
+#custom-timer.idle {
+  color: alpha(@foreground, 0.6);
+}
+
+#custom-timer.running {
+  color: @pink;
+  border-bottom: 2px solid @pink;
+}
+
+#custom-timer.paused {
+  color: @yellow;
+  border-bottom: 2px dashed @yellow;
+}
